@@ -104,7 +104,7 @@ const games = [
   {
     name: "Resident Evil 2 (2019)",
     slug: "resident-evil-2-2019",
-    score: 8.7,
+    score: 8.8,
     playtime: "14.6 hours",
     date: "Feb 19, 2026",
     genre: "Survival Horror",
@@ -247,7 +247,7 @@ const games = [
   {
     name: "Resident Evil Requiem",
     slug: "resident-evil-requiem",
-    score: 9.0,
+    score: 8.7,
     playtime: "13.9 hours",
     date: "May 8, 2026",
     genre: "Survival Horror",
@@ -353,11 +353,99 @@ const games = [
     summary: `I genuinely had zero hopes for this remake given how the franchise has been handled in recent years, so I was very pleasantly surprised by the final result!\n\nAbout 90% of the game functions as a faithful 1:1 remake — retaining the same iconic level design, soundtrack structure, and original dialogue lines. However, the modern additions and subtle refinements serve to elevate what was already a solid foundation.\n\nOn the audio front, while I personally would have loved to see a heavier re-imagining and orchestration similar to Halo 2: Anniversary, the sound design remains top-notch and retains its classic punch. Gameplay adjustments hit the sweet spot: they modernize the controls slightly without ruining the weight, rhythm, and combat loop that made the 2001 original iconic.\n\nVisually, the game is spectacular. It achieves modern graphical fidelity while strictly respecting the original art direction — a massive improvement over the mismatched aesthetic of the Xbox 360 remaster. The lighting and atmospheric overhaul in the "343 Guilty Spark" mission, in particular, is absolute perfection. Furthermore, redesigns to notorious pain points like "The Library" and the somewhat dated final act made the pacing far more enjoyable. The inclusion of new weapons, enemy variants, and bonus missions are minor additions, but very welcome ones nonetheless.\n\nIs it worth playing? Absolutely. The core game was already deeply satisfying, and this remake maintains that exact standard with a fresh coat of paint.\n\nIs it worth buying at full price, though? No. As good as the visual and structural polish is, it is still fundamentally the same game from two decades ago. Paying full price for a nostalgic visual upgrade isn't justified.`,
     resumo: `Eu genuinamente não tinha esperanças para esse remake pelo histórico recente da franquia, mas me surpreendi muito positivamente com o resultado final!\n\nEm 90% do tempo ele se comporta como um remake 1 para 1 — mantendo a mesma estrutura de fases, a trilha sonora clássica e as linhas de diálogo originais —, mas as melhorias e refinos modernos aperfeiçoam o que já era bom.\n\nNa parte sonora, embora eu pessoalmente preferisse uma retrabalhada mais profunda nos moldes do que foi feito em Halo 2: Anniversary, o design de áudio continua excelente e marcante. Os ajustes na gameplay ficaram no ponto certo: modernizaram a movimentação levemente sem destoar da essência, do peso e do ritmo do combate original.\n\nGraficamente, o jogo está espetacular. Conseguiu entregar um nível de detalhamento atual enquanto respeita fielmente a direção de arte original (diferente do remaster de Xbox 360, que destoava completamente em vários momentos). A ambientação e a iluminação na missão "343 Guilty Spark" ficaram simplesmente perfeitas. Além disso, a reformulação de áreas historicamente problemáticas, como "A Biblioteca", e a reestruturação da fase final corrigiram com maestria o que havia ficado datado no título de 2001. As novas armas, variantes de inimigos e missões extras são adições pequenas, mas muito bem-vindas.\n\nVale a pena jogar? Com certeza! O jogo original já era extremamente satisfatório, e o remake se mantém no mesmo nível entregando uma roupagem moderna.\n\nMas vale a pena comprar no preço cheio? Aí já diria que não. Por mais que os ajustes visuais e de ritmo sejam de altíssima qualidade, ainda é essencialmente o mesmo jogo de duas décadas atrás, e não compensa pagar um valor exorbitante por isso.`,
     tags: ["Halo", "HaloCampaignEvolved", "MasterChief", "BPDPlays", "GamingReview"]
+  },
+  {
+    name: "Dead Space (2026)",
+    slug: "dead-space-2026",
+    score: 7.9,
+    playtime: "13.7 hours",
+    date: "Sep 5, 2026",
+    genre: "Survival Horror",
+    summary: `Although I didn't play the 2008 original to make a direct comparison, Dead Space stands tall on its own merits. The gameplay loop built around tactical dismemberment is deeply satisfying, the visual fidelity is stunning, and the atmospheric tension aboard the USG Ishimura is exceptional.\n\nOn the technical side, it isn't flawless, suffering from noticeable traversal stutters during room transitions and frame drops in heavier zones, even if it generally maintains solid performance.\n\nUltimately, it's a title well worth experiencing: the narrative holds up well, the mechanics feel fluid, and the terrifying atmosphere easily overshadows its minor technical hiccups.`,
+    resumo: `Embora eu não tenha jogado o original de 2008 para fazer uma comparação direta, Dead Space se sustenta perfeitamente por conta própria. O loop de gameplay focado no desmembramento tático é extremamente satisfatório, o nível de detalhe visual é impressionante e a atmosfera de tensão na USG Ishimura é impecável.\n\nNo quesito performance, o jogo não é perfeito, apresentando traversal stutters visíveis em trocas de ambiente e quedas pontuais em áreas mais densas, ainda que rode de forma competente no geral.\n\nNo fim, é um título que vale muito a pena: a história é decente, a movimentação é fluida e o clima sufocante compensa com folga os engasgos técnicos.`,
+    tags: ["DeadSpace", "SurvivalHorror", "SciFiGaming", "BPDPlays", "GamingReview"]
+  },
+  {
+    name: "Control, I'm Not Coming Back",
+    slug: "control-im-not-coming-back",
+    score: 9.5,
+    playtime: "1 hour",
+    date: "Sep 11, 2026",
+    genre: "Exploration / Artistic",
+    summary: `Control, I'm Not Coming Back is a deceptively simple yet deeply philosophical experience about life's "what ifs." It delves into choices, paths, missed opportunities, and the ways our insecurities often turn uncertainties into boundaries that limit new discoveries.\n\nUltimately, it serves as a powerful reminder that taking a step toward the unknown might be all it takes to unlock a completely new reality.\n\nA brief, impactful journey that stays with you long after the credits roll.`,
+    resumo: `Control, I'm Not Coming Back é uma experiência aparentemente simples, mas profundamente reflexiva sobre os "e se?" da vida. O jogo explora caminhos, escolhas e oportunidades, mostrando como as incertezas e inseguranças costumam limitar nossas descobertas e erguer barreiras desnecessárias.\n\nNo fim, fica o lembrete de que o novo e o transformador podem estar escondidos logo atrás da coragem de arriscar.\n\nUma jornada curta, direta e com um impacto que se estende para além do jogo.`,
+    tags: ["ControlImNotComingBack", "IndieGames", "ShortGames", "BPDPlays", "GamingReview"]
+  },
+  {
+    name: "Grand Theft Auto: San Andreas",
+    slug: "gta-san-andreas",
+    score: 7.0,
+    playtime: "43.8 hours",
+    date: "Oct 7, 2026",
+    genre: "Action / Open World",
+    summary: `GTA San Andreas is a game I've beaten several times in the past, but I went a long time without playing it — out of fatigue, not only with the game but also with its community, which is absurdly toxic and refuses any opinion other than "best game in the universe". Truth is, it's a very good game: to complete my franchise list, I 100%'d it for the first time, and while it was indeed way ahead of its time, you can't deny that some elements aged badly — especially the PC port. Playing it on a modern PC is practically impossible: several missions break, forcing you to stuff the game with mods, community patches and fixes so it works as intended. Even then, some missions require turning on the frame limiter and/or lowering the resolution to get through (note: the game's own limiter, since the GPU or MSI Afterburner limiters aren't enough — those have to stay capped at 60 FPS the whole time, while the in-game limiter is even worse, since it adds horrible frame pacing).\n\nBut not everything is bad: the gameplay elements remain decent, the variety of side missions is huge, the game is diverse and everything fits the world very well. It's undeniably a well-stuffed open world for its time, even more than some current and later entries in the franchise.\n\nThe story isn't complex, but it's full of real-world references, with themes that aged like fine wine. The radio stations complement the world broadly — not just with themed music, but with newscasts that document the game's progress — and a level design that, despite being uncomfortable at a certain point due to the limitations of the era, is perfect for the game's proposal: it makes the map feel bigger than it really is and gives the player natural exploration (there's no GPS, so the player builds their own route, which makes navigating the map far more diverse).\n\nIronically, one thing I consider a weak point is tied to the game's main theme: gang wars. Taking over territory gets repetitive really fast, and since it happens at the end of the game, it becomes even more tedious. Fortunately, you don't need to take every territory to finish the game or reach 100%, but I went after them anyway because I wanted to get the most out of what the game had to offer.\n\nOverall, it could easily be a 9 or 10. But having to deal with bugs and spending hours installing and testing mods to fix the game — something Rockstar should have done — is something I find unfair to overlook. GTA San Andreas has enormous historical importance and, at the same time, was absurdly neglected by its own creator (who, I wouldn't doubt, has lost the source code by now).\n\nIt's a game I'd tell anyone to play at least once in their life, but at the same time I fear its current state will frustrate new players. It's a game that must be recommended with caveats, unfortunately...`,
+    resumo: `GTA San Andreas é um jogo que zerei várias vezes no passado, mas que passei muito tempo sem jogar por fadiga — não só do jogo, mas da comunidade, que é absurdamente tóxica e não aceita nenhuma opinião diferente de "melhor jogo do universo". De fato, é um jogo muito bom: para completar minha lista da franquia, fiz 100% dele pela primeira vez e, apesar de ser um título bem à frente do seu tempo, não dá para negar que alguns elementos envelheceram mal, principalmente o port para PC. É praticamente impossível jogá-lo em um PC atual: várias missões ficam quebradas, o que obriga a lotar o jogo de mods, patches da comunidade e fixes para que funcione como deveria. E mesmo com os mods, ainda há missões que exigem ligar o limitador de frames e/ou reduzir a resolução para conseguir passar (nota: o limitador do próprio jogo, pois não basta o da GPU ou do MSI Afterburner, que precisam ficar em no máximo 60 FPS o tempo todo; e o limitador interno é ainda pior, pois adiciona um frame pacing horrível).\n\nMas nem tudo é ruim: os elementos de gameplay continuam decentes, a variedade de missões secundárias é enorme, o jogo é diversificado e tudo se encaixa muito bem no universo. É inegavelmente um mundo aberto bem recheado para o seu tempo, até mais do que alguns títulos atuais e posteriores da franquia.\n\nA história não é complexa, mas é recheada de referências ao mundo real, com temas que envelheceram como vinho. As rádios complementam o mundo de forma ampla, não só com as músicas temáticas, mas com os noticiários que documentam o progresso do jogo. O level design, apesar de incomodar em certo ponto pelas limitações da época, é perfeito para a proposta: faz o mapa parecer maior do que realmente é e entrega uma exploração natural — sem GPS, o jogador cria a própria rota, o que torna a navegação bem mais diversificada.\n\nIronicamente, um ponto fraco está justamente no tema principal do jogo: as guerras de gangue. Dominar território se torna repetitivo bem rápido e, como isso ocorre no final do jogo, fica ainda mais maçante. Felizmente não é necessário dominar todos os territórios para zerar ou fazer 100%, mas fui atrás porque queria aproveitar o máximo do que o jogo oferecia.\n\nNo geral, poderia ser nota 9 ou 10. Mas ter que lidar com bugs e passar horas instalando e testando mods para consertar o jogo — algo que a Rockstar deveria ter feito — é algo que considero injusto desconsiderar. GTA San Andreas tem uma importância histórica enorme e, ao mesmo tempo, foi absurdamente negligenciado pela própria criadora (que, não duvido, tenha perdido o código-fonte nesse meio tempo).\n\nÉ um jogo que eu diria para jogar pelo menos uma vez na vida, mas, ao mesmo tempo, receio que seu estado atual cause frustração em novos jogadores. É um jogo que deve ser recomendado com ressalvas, infelizmente...`,
+    tags: ["GTASanAndreas", "GTA", "RockstarGames", "BPDPlays", "GamingReview"]
+  },
+  {
+    name: "Forza Horizon 2: Storm Island",
+    slug: "forza-horizon-2-storm-island",
+    score: 7.2,
+    playtime: "12.2 hours",
+    date: "Oct 17, 2026",
+    genre: "Racing",
+    summary: `I ended up spending more time than expected on just this DLC, so I'll keep my thoughts focused on it. Since Forza Horizon 2 is already a good base game, the expansion only needed to get the basics right to succeed — but it did so almost too safely.\n\nThe map is small for the sheer volume of championship races required, making progression feel repetitive as you drive the same tracks in different cars. The lack of weather and time-of-day variation also hurts the experience; for an island named "Storm Island," the extreme weather felt underwhelming.\n\nAside from that, it's solid additional content, even if it could use more variety and new music.`,
+    resumo: `Acabei gastando mais tempo do que gostaria apenas na DLC, então vou me limitar a comentar sobre ela. Como Forza Horizon 2 é um bom jogo base, a expansão só precisava fazer o básico para ser boa — mas fez o básico até demais.\n\nO mapa é pequeno para a quantidade de corridas necessárias para completar os campeonatos, ficando repetitivo por te fazer correr nas mesmas pistas com carros diferentes. A pouca variação de clima e horário também pesa; para uma expansão chamada "Storm Island", faltou caprichar na tempestade...\n\nFora isso, é um bom conteúdo adicional, mas que poderia ter mais variedade e novas músicas.`,
+    tags: ["ForzaHorizon2", "StormIsland", "RacingGames", "Xbox", "BPDPlays"]
+  },
+  {
+    name: "Resident Evil Village",
+    slug: "resident-evil-village",
+    score: 9.0,
+    playtime: "15 hours",
+    date: "Oct 23, 2026",
+    genre: "Survival Horror",
+    summary: `Easily one of the most fun and polished entries in the franchise! It might not be the most traditional "Resident Evil" — at times it feels like the developers were on some spoiled herb — but it's still an excellent follow-up to RE7.\n\nMy only reservations are the village level design, which left something to be desired, and some of Chris's dialogue. Beyond that, it's a sensational action game with a great story! Playing it after Requiem actually made me notice how much more interesting and memorable Village's boss fights are.`,
+    resumo: `Facilmente um dos jogos mais divertidos e polidos da franquia! Pode não ser o "Resident Evil" mais tradicional (às vezes parece até que os desenvolvedores usaram uma erva estragada), mas não deixa de ser uma excelente continuação do RE7.\n\nMinhas únicas ressalvas ficam para o level design da vila, que deixou a desejar, e alguns diálogos do Chris. Fora isso, é um jogo de ação sensacional e com ótima história! Inclusive, jogá-lo após o Requiem me fez notar o quanto os chefes do Village são mais interessantes e memoráveis.`,
+    tags: ["ResidentEvilVillage", "RE8", "Capcom", "SurvivalHorror", "BPDPlays"]
+  },
+  {
+    name: "Call of Duty: Modern Warfare 4",
+    slug: "call-of-duty-modern-warfare-4",
+    score: 7.8,
+    playtime: "6.4 hours",
+    date: "Oct 24, 2026",
+    genre: "FPS",
+    summary: `I started playing through the franchise back in 2021, but after several mediocre entries and disappointing launches, I stepped away. However, the positive reception led me to give this new installment a chance — and MW4 turned out to be genuinely good!\n\nLow expectations and being used to the franchise's recent low bar might play a role, but the game is engaging from start to finish: visually stunning, highly cinematic, and surprisingly well-optimized (despite occasional low-res textures).\n\nThe only pacing issue comes from the semi-open map sections, likely added to inflate campaign length after past complaints, but since they're optional, you can easily ignore them and stay on the linear path.\n\nOverall, a surprisingly solid experience!`,
+    resumo: `Comecei a jogar todos os jogos da franquia em 2021, mas após títulos bem meia-boca e lançamentos decepcionantes, acabei deixando a série de lado. Como vi muitos elogios para o novo título, resolvi dar outra chance; e o MW4 é realmente muito bom!\n\nTalvez o fator expectativa baixa e o costume com o padrão fraco dos últimos jogos tenham pesado, ou talvez ele seja bom de fato. Mas de qualquer forma, é um jogo que engaja do início ao fim, belíssimo, cinematográfico e bem otimizado (apesar de algumas texturas ficarem em baixa qualidade).\n\nA única parte que quebra o ritmo é o mapa semiaberto, que certamente colocaram para inflar o tempo de jogo, mas como é algo opcional, dá para ignorar e seguir em frente.\n\nNo fim das contas, é um bom jogo!`,
+    tags: ["CallOfDuty", "ModernWarfare4", "COD", "FPSGames", "BPDPlays"]
+  },
+  {
+    name: "Grand Theft Auto IV: The Lost and Damned",
+    slug: "gta-iv-the-lost-and-damned",
+    score: 8.1,
+    playtime: "6.9 hours",
+    date: "Oct 28, 2026",
+    genre: "Action / Open World",
+    summary: `Johnny is kind of a simp, getting way too easily manipulated by a woman's influence — not that you can expect much from a group of addicts...\n\nPersonally, I don't think he's a great protagonist, but motorcycle club themes don't really catch my attention anyway (though I do appreciate having this diversity of themes within the franchise).\n\nOne thing they improved relatively well in this game was the gang warfare: it could be even better, but it's already more interesting than what was shown in GTA San Andreas.\n\nOn the other hand, the lack of content isn't as cool. It's not a major issue since it's a DLC — making it additional content for GTA IV by default — but having only 22 main missions feels light... even a few simpler quests could have helped develop the characters better.\n\nAll in all... it delivers well on what it sets out to do.`,
+    resumo: `Esse Jonathan é um betinha, o cara se deixa levar muito fácil por influência de muié, não que dê para esperar muito de um grupo de viciados...\n\nParticularmente não acho ele um grande protagonista, porém a temática de motoclube também não me chama tanta atenção, então talvez esteja relacionado (apesar de eu gostar de ter essa diversidade de temas dentro da franquia).\n\nMas algo que eles melhoraram relativamente bem neste jogo foi a guerra de gangues; poderia ser ainda melhor, mas já é mais interessante do que a apresentada no GTA San Andreas.\n\nO que não é tão interessante, por outro lado, é o pouco conteúdo do jogo. Não é um grande problema por se tratar de uma DLC — afinal, ele por si só já é o conteúdo adicional do GTA 4, mas apenas 22 missões principais... poderia ter, nem que fossem umas missões mais simples, para desenvolver melhor os personagens.\n\nEnfim... no geral cumpre bem o que se propõe.`,
+    tags: ["GTAIV", "TheLostAndDamned", "RockstarGames", "BPDPlays", "GamingReview"]
+  },
+  {
+    name: "Grand Theft Auto IV: The Ballad of Gay Tony",
+    slug: "gta-iv-the-ballad-of-gay-tony",
+    score: 9.0,
+    playtime: "8.2 hours",
+    date: "Nov 2, 2026",
+    genre: "Action / Open World",
+    summary: `The flaws of the first DLC were completely fixed in the second. TBoGT packs far more content, story, mission variety, and gameplay diversity than TLAD and especially the base GTA IV, serving as a perfect middle ground between GTA IV and GTA V.\n\nThe nightclub theme appeals to me much more, bringing vibrant colors, great music, and far more eccentric characters.\n\nOverall, it fulfills its role flawlessly, feeling practically like a brand-new game.`,
+    resumo: `Os pontos negativos da primeira DLC foram totalmente corrigidos na segunda. TBoGT tem bem mais conteúdo, história, diversidade de missões e variedade na gameplay do que o TLAD e principalmente do que o GTA 4, sendo um ótimo meio-termo entre o próprio GTA 4 e o GTA 5.\n\nA temática de balada também me agrada um pouco mais, trazendo mais cores, músicas e personagens mais excêntricos.\n\nNo geral, cumpre perfeitamente o seu papel, sendo praticamente um jogo novo.`,
+    tags: ["GTAIV", "TheBalladOfGayTony", "RockstarGames", "BPDPlays", "GamingReview"]
   }
 ];
 
-const BASE = 'C:\\Users\\blend\\OneDrive\\Área de Trabalho\\BPD - Plays';
-const JOGOS = 'C:\\Users\\blend\\OneDrive\\Área de Trabalho\\BPD - Plays\\jogos';
+const BASE = __dirname;
+const JOGOS = path.join(__dirname, 'jogos');
 
 function getScreenshotsFromJogos(slug) {
   const ssDir = path.join(JOGOS, slug, 'Screenshots');

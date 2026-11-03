@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Call of Duty: Modern Warfare 4 — BPD | Quest Log</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="game-detail">
+      <a href="../index.html" class="back-link">&larr; Back to all games</a>
+
+      <div class="detail-header">
+        <div class="detail-score" style="color:#ff9800">7.8 Good</div>
+        <h1>Call of Duty: Modern Warfare 4</h1>
+        <div class="detail-stats">
+          <div class="detail-stat">
+            <span class="value">6.4 hours</span>
+            <span class="label">Playtime</span>
+          </div>
+          <div class="detail-stat">
+            <span class="value">Oct 24, 2026</span>
+            <span class="label">Completed</span>
+          </div>
+          <div class="detail-stat">
+            <span class="value" style="color:#ff9800">FPS</span>
+            <span class="label">Genre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <h2>Summary</h2>
+        <p>I started playing through the franchise back in 2021, but after several mediocre entries and disappointing launches, I stepped away. However, the positive reception led me to give this new installment a chance — and MW4 turned out to be genuinely good!
+
+Low expectations and being used to the franchise's recent low bar might play a role, but the game is engaging from start to finish: visually stunning, highly cinematic, and surprisingly well-optimized (despite occasional low-res textures).
+
+The only pacing issue comes from the semi-open map sections, likely added to inflate campaign length after past complaints, but since they're optional, you can easily ignore them and stay on the linear path.
+
+Overall, a surprisingly solid experience!</p>
+      </div>
+
+      <div class="review-section">
+        <h2>Resumo</h2>
+        <p>Comecei a jogar todos os jogos da franquia em 2021, mas após títulos bem meia-boca e lançamentos decepcionantes, acabei deixando a série de lado. Como vi muitos elogios para o novo título, resolvi dar outra chance; e o MW4 é realmente muito bom!
+
+Talvez o fator expectativa baixa e o costume com o padrão fraco dos últimos jogos tenham pesado, ou talvez ele seja bom de fato. Mas de qualquer forma, é um jogo que engaja do início ao fim, belíssimo, cinematográfico e bem otimizado (apesar de algumas texturas ficarem em baixa qualidade).
+
+A única parte que quebra o ritmo é o mapa semiaberto, que certamente colocaram para inflar o tempo de jogo, mas como é algo opcional, dá para ignorar e seguir em frente.
+
+No fim das contas, é um bom jogo!</p>
+      </div>
+
+      
+
+      <div class="tags">
+        <span class="tag">#CallOfDuty</span><span class="tag">#ModernWarfare4</span><span class="tag">#COD</span><span class="tag">#FPSGames</span><span class="tag">#BPDPlays</span>
+      </div>
+
+      <div class="game-nav">
+        <a href="gta-iv-the-lost-and-damned.html" class="game-nav-link game-nav-prev">&larr; gta iv the lost and damned</a>
+        <a href="resident-evil-village.html" class="game-nav-link game-nav-next">resident evil village &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('keydown', function(e) {
+      if (document.getElementById('lightbox') && document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.key === 'ArrowLeft') {
+        var prev = document.querySelector('.game-nav-prev');
+        if (prev && prev.tagName === 'A') prev.click();
+      }
+      if (e.key === 'ArrowRight') {
+        var next = document.querySelector('.game-nav-next');
+        if (next && next.tagName === 'A') next.click();
+      }
+    });
+    (function() {
+      var tsX = 0, tsY = 0;
+      document.addEventListener('touchstart', function(e) {
+        if (e.touches.length === 1) { tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; }
+      }, { passive: true });
+      document.addEventListener('touchend', function(e) {
+        if (document.getElementById('lightbox') && document.getElementById('lightbox').classList.contains('active')) return;
+        var dx = e.changedTouches[0].clientX - tsX;
+        var dy = e.changedTouches[0].clientY - tsY;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) { var n = document.querySelector('.game-nav-next'); if (n && n.tagName === 'A') n.click(); }
+          else { var p = document.querySelector('.game-nav-prev'); if (p && p.tagName === 'A') p.click(); }
+        }
+      }, { passive: true });
+    })();
+  </script>
+  <script>
+    (function() {
+      var items = document.querySelectorAll('.screenshot-grid > *');
+      var lightbox = document.getElementById('lightbox');
+      var content = document.getElementById('lightboxContent');
+      var counter = document.getElementById('lightboxCounter');
+      var idx = 0;
+      var zoom = 1;
+      if (!lightbox || items.length === 0) return;
+      items.forEach(function(item, i) {
+        item.addEventListener('click', function() { idx = i; open(); });
+      });
+      function open() { zoom = 1; content.style.transform = 'scale(1)'; lightbox.classList.add('active'); update(); }
+      function close() { lightbox.classList.remove('active'); stopVideo(); }
+      function stopVideo() {
+        var vid = content.querySelector('video');
+        if (vid) { vid.pause(); vid.src = ''; content.innerHTML = ''; }
+      }
+      function update() {
+        stopVideo();
+        var item = items[idx];
+        var isVideo = item.tagName === 'VIDEO';
+        if (isVideo) {
+          var v = document.createElement('video');
+          v.className = 'lightbox-video';
+          v.autoplay = true;
+          v.muted = true;
+          v.loop = true;
+          v.playsinline = true;
+          v.onloadedmetadata = function() {
+            var maxW = window.innerWidth * 0.75;
+            var maxH = window.innerHeight * 0.85;
+            var scale = Math.min(maxW / this.videoWidth, maxH / this.videoHeight);
+            this.width = Math.round(this.videoWidth * scale);
+            this.height = Math.round(this.videoHeight * scale);
+          };
+          v.src = item.src;
+          content.innerHTML = '';
+          content.appendChild(v);
+        } else {
+          content.innerHTML = '<img src="' + item.src + '" alt="' + item.alt + '" class="lightbox-img">';
+        }
+        counter.textContent = (idx + 1) + ' / ' + items.length;
+      }
+      function prev() { idx = (idx - 1 + items.length) % items.length; update(); zoom = 1; content.style.transform = 'scale(1)'; }
+      function next() { idx = (idx + 1) % items.length; update(); zoom = 1; content.style.transform = 'scale(1)'; }
+      document.querySelector('.lightbox-close').addEventListener('click', function() { close(); });
+      document.querySelector('.lightbox-prev').addEventListener('click', function(e) { e.stopPropagation(); prev(); });
+      document.querySelector('.lightbox-next').addEventListener('click', function(e) { e.stopPropagation(); next(); });
+      lightbox.addEventListener('click', function(e) { if (e.target === lightbox) close(); });
+      content.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        if (e.deltaY < 0) {
+          zoom = Math.min(zoom + 0.2, 5);
+        } else {
+          zoom = Math.max(zoom - 0.2, 0.5);
+        }
+        content.style.transform = 'scale(' + zoom + ')';
+      }, { passive: false });
+      document.addEventListener('keydown', function(e) {
+        if (!lightbox.classList.contains('active')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') prev();
+        if (e.key === 'ArrowRight') next();
+      });
+      var lx = 0, ly = 0;
+      lightbox.addEventListener('touchstart', function(e) {
+        lx = e.touches[0].clientX; ly = e.touches[0].clientY;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function(e) {
+        var dx = e.changedTouches[0].clientX - lx;
+        var dy = e.changedTouches[0].clientY - ly;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+          if (dx < 0) next(); else prev();
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
