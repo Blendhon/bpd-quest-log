@@ -471,19 +471,19 @@ function slugify(text) {
 }
 
 function scoreColor(score) {
-  if (score >= 9.0) return '#4caf50';
-  if (score >= 8.0) return '#8bc34a';
-  if (score >= 7.0) return '#ff9800';
-  if (score >= 6.0) return '#f44336';
-  return '#9e9e9e';
+  if (score >= 9.0) return '#22c55e';
+  if (score >= 8.0) return '#84cc16';
+  if (score >= 7.0) return '#f59e0b';
+  if (score >= 6.0) return '#f97316';
+  return '#ef4444';
 }
 
-function scoreEmoji(score) {
-  if (score >= 9.0) return ' Outstanding';
-  if (score >= 8.0) return ' Great';
-  if (score >= 7.0) return ' Good';
-  if (score >= 6.0) return ' Okay';
-  return ' Meh';
+function scoreLabel(score) {
+  if (score >= 9.0) return 'Outstanding';
+  if (score >= 8.0) return 'Great';
+  if (score >= 7.0) return 'Good';
+  if (score >= 6.0) return 'Okay';
+  return 'Meh';
 }
 
 // ---------- SCREENSHOT DATA ----------
@@ -497,848 +497,386 @@ for (const g of games) {
 }
 console.log(`Found ${Object.keys(slugToScreenshots).length} games with screenshots`);
 
-// ---------- CSS ----------
-const css = `* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  background: #0f0f1a url('../images/background.jpg') center/cover fixed no-repeat;
-  color: #e0e0e0;
-  min-height: 100vh;
-}
-
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 20px;
-  background: rgba(15, 15, 26, 0.85);
-  border-radius: 12px;
-}
-
-.header {
-  text-align: center;
-  padding: 40px 0;
-  border-bottom: 2px solid #2a2a3e;
-  margin-bottom: 30px;
-}
-
-.header h1 {
-  font-size: 2.5rem;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.header p {
-  color: #888;
-  margin-top: 8px;
-  font-size: 1.1rem;
-}
-
-.site-logo {
-  cursor: pointer;
-  animation: spin-horizontal 2.4s linear infinite;
-}
-
-@keyframes spin-horizontal {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
-}
-
-/* Filters */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px;
-  background: #1a1a2e;
-  border-radius: 12px;
-  margin-bottom: 30px;
-  align-items: center;
-}
-
-.filters label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: #aaa;
-}
-
-.filters input, .filters select {
-  background: #2a2a3e;
-  border: 1px solid #3a3a5e;
-  color: #e0e0e0;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  min-width: 150px;
-}
-
-.filters input:focus, .filters select:focus {
-  outline: none;
-  border-color: #667eea;
-}
-
-.filter-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-  justify-content: center;
-  max-width: 100%;
-}
-
-.filter-btn {
-  padding: 6px 14px;
-  border-radius: 20px;
-  border: 1px solid #3a3a5e;
-  background: transparent;
-  color: #aaa;
-  cursor: pointer;
-  font-size: 0.8rem;
-  transition: all 0.2s;
-}
-
-.filter-btn:hover, .filter-btn.active {
-  background: #667eea;
-  color: #fff;
-  border-color: #667eea;
-}
-
-.filter-toggle,
-.filter-close,
-.filter-backdrop {
-  display: none;
-}
-
-/* Game Grid */
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.game-card {
-  background: #1a1a2e;
-  border-radius: 12px;
-  padding: 20px;
-  text-decoration: none;
-  color: inherit;
-  transition: all 0.3s;
-  border: 1px solid #2a2a3e;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-}
-
-.game-card:hover {
-  transform: translateY(-4px);
-  border-color: #667eea;
-  box-shadow: 0 8px 30px rgba(102, 126, 234, 0.15);
-}
-
-.game-card .score-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 1rem;
-  color: #fff;
-}
-
-.game-card h2 {
-  font-size: 1.1rem;
-  margin: 8px 0 12px;
-  padding-right: 56px;
-  line-height: 1.3;
-}
-
-.game-card .genre-tag {
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 12px;
-  background: #2a2a3e;
-  color: #aaa;
-  font-size: 0.75rem;
-  margin-bottom: 10px;
-}
-
-.game-card .meta {
-  display: flex;
-  gap: 16px;
-  font-size: 0.8rem;
-  color: #888;
-  margin-top: auto;
-}
-
-.game-card .meta span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-/* Game Detail Page */
-.game-detail {
-  max-width: 800px;
-  margin: 0 auto;
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #888;
-  text-decoration: none;
-  margin-bottom: 20px;
-  font-size: 0.9rem;
-  transition: color 0.2s;
-}
-
-.back-link:hover {
-  color: #667eea;
-}
-
-.detail-header {
-  text-align: center;
-  margin-bottom: 30px;
-}
-
-.detail-header h1 {
-  font-size: 2rem;
-  margin-bottom: 16px;
-}
-
-.detail-stats {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  flex-wrap: wrap;
-}
-
-.detail-stat {
-  text-align: center;
-}
-
-.detail-stat .value {
-  font-size: 1.5rem;
-  font-weight: 700;
-  display: block;
-}
-
-.detail-stat .label {
-  font-size: 0.8rem;
-  color: #888;
-}
-
-.detail-score {
-  font-size: 2.5rem;
-  font-weight: 800;
-}
-
-.review-section {
-  background: #1a1a2e;
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 20px;
-  border: 1px solid #2a2a3e;
-}
-
-.review-section h2 {
-  font-size: 1.2rem;
-  margin-bottom: 12px;
-  color: #667eea;
-}
-
-.review-section p {
-  line-height: 1.7;
-  color: #ccc;
-  white-space: pre-wrap;
-  text-align: justify;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 20px;
-  justify-content: center;
-}
-
-.tag {
-  padding: 4px 12px;
-  border-radius: 16px;
-  background: #2a2a3e;
-  color: #888;
-  font-size: 0.8rem;
-  text-decoration: none;
-  transition: all 0.2s;
-}
-
-.tag:hover {
-  background: #667eea;
-  color: #fff;
-}
-
-.game-nav {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 40px;
-  gap: 12px;
-}
-
-.game-nav-link {
-  color: #667eea;
-  text-decoration: none;
-  font-size: 1rem;
-  padding: 10px 20px;
-  border-radius: 8px;
-  background: #1a1a2e;
-  border: 1px solid #2a2a3e;
-  transition: all 0.2s;
-  text-transform: capitalize;
-}
-
-.game-nav-link:hover {
-  background: #667eea;
-  color: #fff;
-  border-color: #667eea;
-}
-
-.game-nav-disabled {
-  color: #555;
-  pointer-events: none;
-  opacity: 0.5;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .container { padding: 16px; }
-  .header { padding: 24px 0; }
-  .header h1 { font-size: 1.6rem; }
-  .detail-header h1 { font-size: 1.5rem; }
-  .filters { gap: 16px; padding: 16px; }
-  .screenshot-grid > * { width: calc(50% - 6px); }
-  .game-nav { gap: 8px; }
-}
-
-@media (max-width: 480px) {
-  .container { padding: 10px; border-radius: 8px; }
-  .header { padding: 16px 0; margin-bottom: 20px; }
-  .header h1 { font-size: 1.3rem; }
-  .header p { font-size: 0.9rem; }
-  .site-logo { height: 32px !important; }
-
-  .filter-toggle {
-    display: flex;
-    position: fixed;
-    top: 12px;
-    right: 12px;
-    z-index: 100;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #667eea;
-    color: #fff;
-    border: none;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.3rem;
-    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
-  }
-
-  .filter-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 199;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-  }
-  .filter-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
-
-  .filter-close {
-    display: flex;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: #2a2a3e;
-    color: #e0e0e0;
-    border: none;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.4rem;
-    z-index: 1;
-  }
-
-  .filters {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 85%;
-    max-width: 320px;
-    height: 100%;
-    z-index: 200;
-    gap: 16px;
-    padding: 60px 20px 20px;
-    margin: 0;
-    border-radius: 0;
-    border-left: 1px solid #2a2a3e;
-    transform: translateX(100%);
-    transition: transform 0.3s ease;
-    overflow-y: auto;
-    overflow-x: hidden;
-    align-items: stretch;
-  }
-  .filters.open {
-    transform: translateX(0);
-  }
-  .filters label { width: 100%; flex-shrink: 0; }
-  .filters input, .filters select { min-width: 100%; width: 100%; }
-  .filters input[type="range"] { min-width: 100%; }
-  .filter-btn { padding: 6px 12px; font-size: 0.85rem; white-space: normal; word-break: break-word; }
-
-  .games-grid { grid-template-columns: 1fr; gap: 14px; }
-  .game-card { padding: 14px; }
-  .game-card .score-badge { width: 40px; height: 40px; font-size: 0.85rem; top: 10px; right: 10px; }
-  .game-card h2 { font-size: 1rem; padding-right: 46px; }
-  .game-card .meta { flex-direction: column; gap: 4px; }
-
-  .detail-score { font-size: 2rem; }
-  .detail-header { margin-bottom: 20px; }
-  .detail-header h1 { font-size: 1.2rem; }
-  .detail-stats { flex-direction: column; gap: 8px; align-items: center; }
-  .detail-stat .value { font-size: 1.2rem; }
-
-  .review-section { padding: 16px; }
-  .review-section h2 { font-size: 1rem; }
-  .review-section p { font-size: 0.9rem; }
-
-  .screenshot-grid { gap: 8px; }
-  .screenshot-grid > * { width: 100%; }
-
-  .game-nav { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 24px; }
-  .game-nav-link { text-align: center; }
-
-  .lightbox-close { top: 10px; right: 12px; font-size: 2rem; }
-  .lightbox-prev, .lightbox-next { font-size: 2rem; padding: 10px; top: 45%; }
-  .lightbox-prev { left: 4px; }
-  .lightbox-next { right: 4px; }
-  .lightbox-counter { font-size: 0.75rem; padding: 4px 12px; bottom: 16px; }
-}
-
-.game-card.hidden {
-  display: none;
-}
-
-/* Screenshot Grid */
-.screenshot-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-  margin-top: 20px;
-}
-
-.screenshot-grid > * {
-  width: calc(33.333% - 8px);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.2s, border-color 0.2s;
-  border: 2px solid transparent;
-  background: #1a1a2e;
-}
-
-.screenshot-grid > *:hover {
-  transform: scale(1.02);
-  border-color: #667eea;
-}
-
-/* Lightbox */
-.lightbox-overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.92);
-  z-index: 1000;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-}
-
-.lightbox-overlay.active {
-  display: flex;
-}
-
-.lightbox-content {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 8px;
-  transition: transform 0.15s ease;
-}
-
-.lightbox-img {
-  max-width: 75vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 20px;
-  cursor: default;
-}
-
-.lightbox-video {
-  max-width: 75vw;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 20px;
-  cursor: default;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 20px;
-  right: 30px;
-  color: #fff;
-  font-size: 2.5rem;
-  cursor: pointer;
-  transition: color 0.2s;
-  z-index: 1001;
-  line-height: 1;
-}
-
-.lightbox-close:hover {
-  color: #667eea;
-}
-
-.lightbox-prev,
-.lightbox-next {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #fff;
-  font-size: 2.5rem;
-  cursor: pointer;
-  padding: 20px;
-  transition: color 0.2s, background 0.2s;
-  z-index: 1001;
-  user-select: none;
-  border-radius: 8px;
-  line-height: 1;
-}
-
-.lightbox-prev:hover,
-.lightbox-next:hover {
-  color: #667eea;
-  background: rgba(255,255,255,0.05);
-}
-
-.lightbox-prev { left: 10px; }
-.lightbox-next { right: 10px; }
-
-.lightbox-counter {
-  position: absolute;
-  bottom: 24px;
-  left: 50%;
-  transform: translateX(-50%);
-  color: #888;
-  font-size: 0.9rem;
-  z-index: 1001;
-  background: rgba(0,0,0,0.6);
-  padding: 6px 16px;
-  border-radius: 20px;
-}`;
-
-// ---------- JS ----------
-const jsGames = [...games].sort((a, b) => {
-  const months = { 'Jan':0,'Feb':1,'Mar':2,'Apr':3,'May':4,'Jun':5,'Jul':6,'Aug':7,'Sep':8,'Oct':9,'Nov':10,'Dec':11 };
-  const parse = (s) => { const x = s.split(/[\s,]+/); return new Date(+x[2], months[x[0].slice(0,3)], +x[1]); };
-  return parse(b.date) - parse(a.date);
+// ---------- TAXONOMY ----------
+// Normaliza os gêneros para uma taxonomia curta e previsível nos filtros.
+const GENRE_MAP = {
+  'Adventure / Choices': 'Adventure',
+  'Survival Horror': 'Horror',
+  'Action-Adventure': 'Action',
+  'FPS / Boomer Shooter': 'FPS',
+  'FPS': 'FPS',
+  'Action / Adventure': 'Action',
+  'Action / Hack and Slash': 'Action',
+  'Puzzle': 'Puzzle',
+  'Puzzle / Organization': 'Puzzle',
+  'Platformer': 'Platformer',
+  'Casual / Mobile': 'Casual',
+  'Exploration / Artistic': 'Adventure',
+  'Third-Person Shooter': 'Action',
+  'Action / Shooter': 'Action',
+  'Action / RPG': 'RPG',
+  'Action / Open World': 'Action',
+  'Racing': 'Racing'
+};
+games.forEach((g) => {
+  g.genre = GENRE_MAP[g.genre] || g.genre;
 });
-const js = `const games = [
-  ${jsGames.map(g => JSON.stringify({
-    name: g.name,
-    slug: g.slug,
-    score: g.score,
-    playtime: g.playtime,
-    date: g.date,
-    genre: g.genre,
-    tags: g.tags
-  })).join(',\n  ')}
-];
 
-function renderCards(filtered) {
-  const grid = document.getElementById('gamesGrid');
-  grid.innerHTML = filtered.map(g => {
-    const color = g.score >= 9 ? '#4caf50' : g.score >= 8 ? '#8bc34a' : g.score >= 7 ? '#ff9800' : g.score >= 6 ? '#f44336' : '#9e9e9e';
-    return \`<a href="games/\${g.slug}.html" class="game-card">
-      <div class="score-badge" style="background:\${color}">\${g.score}</div>
-      <h2>\${g.name}</h2>
-      <span class="genre-tag">\${g.genre}</span>
-      <div class="meta">
-        <span>\u23f1 \${g.playtime}</span>
-        <span>\u{1F4C5} \${g.date}</span>
-      </div>
-    </a>\`;
-  }).join('');
+const SITE_URL = 'https://blendhon.github.io/bpd-quest-log';
+const SITE_TITLE = 'BPD | Quest Log';
+const SITE_DESCRIPTION =
+  'Game reviews by Blendhon_PD — scores, playtime, screenshots and honest takes on every game completed.';
+const FONT_LINKS = `<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">`;
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
-let activeGenre = '';
-
-function getYear(dateStr) {
-  return parseInt(dateStr.split(', ')[1]);
+function excerpt(text, max = 155) {
+  const flat = String(text).replace(/\s+/g, ' ').trim();
+  if (flat.length <= max) return flat;
+  return flat.slice(0, max - 1).replace(/\s+\S*$/, '') + '…';
 }
 
-function applyFilters() {
-  const search = document.getElementById('search').value.toLowerCase();
-  const rawMin = parseFloat(document.getElementById('minScore').value);
-  const minScore = Number.isFinite(rawMin) ? rawMin : 0;
-  const rawMax = parseFloat(document.getElementById('maxScore').value);
-  const maxScore = Number.isFinite(rawMax) ? rawMax : 10;
-  const sort = document.getElementById('sortFilter').value;
-  const year = document.getElementById('yearFilter').value;
-
-  let filtered = games.filter(g => {
-    if (search && !g.name.toLowerCase().includes(search) && !g.genre.toLowerCase().includes(search)) return false;
-    if (g.score < minScore) return false;
-    if (g.score > maxScore) return false;
-    if (activeGenre && g.genre !== activeGenre) return false;
-    if (year && getYear(g.date) !== parseInt(year)) return false;
-    return true;
-  });
-
-  if (sort === 'score-desc') filtered.sort((a, b) => b.score - a.score);
-  else if (sort === 'score-asc') filtered.sort((a, b) => a.score - b.score);
-  else if (sort === 'date') filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
-  else if (sort === 'date-asc') filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
-  else if (sort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
-  else if (sort === 'name-desc') filtered.sort((a, b) => b.name.localeCompare(a.name));
-
-  renderCards(filtered);
+function paragraphs(text) {
+  return String(text)
+    .split(/\n{2,}/)
+    .filter((p) => p.trim())
+    .map((p) => `      <p>${escapeHtml(p.trim()).replace(/\n/g, '<br>')}</p>`)
+    .join('\n');
 }
 
-// Genre buttons
-function initGenreButtons() {
-  const genres = [...new Set(games.map(g => g.genre))].sort();
-  const container = document.getElementById('genreButtons');
-  const allBtn = document.createElement('button');
-  allBtn.className = 'filter-btn active';
-  allBtn.textContent = 'All';
-  allBtn.onclick = () => {
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-    allBtn.classList.add('active');
-    activeGenre = '';
-    applyFilters();
-  };
-  container.appendChild(allBtn);
-
-  genres.forEach(genre => {
-    const btn = document.createElement('button');
-    btn.className = 'filter-btn';
-    btn.textContent = genre;
-    btn.onclick = () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeGenre = genre;
-      applyFilters();
-    };
-    container.appendChild(btn);
-  });
+const thumbsDir = path.join(BASE, 'images', 'thumbs');
+function hasThumb(slug) {
+  return fs.existsSync(path.join(thumbsDir, `${slug}.jpg`));
 }
 
-function toggleFilters(open) {
-  document.getElementById('filterPanel').classList.toggle('open', open);
-  document.getElementById('filterBackdrop').classList.toggle('open', open);
+// ---------- GENRE / YEAR LISTS ----------
+const allGenres = [...new Set(games.map((g) => g.genre))].sort();
+const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
+const parseDate = (s) => {
+  const x = s.split(/[\s,]+/);
+  return new Date(+x[2], MONTHS[x[0].slice(0, 3)], +x[1]);
+};
+const allYears = [...new Set(games.map((g) => parseDate(g.date).getFullYear()))].sort((a, b) => b - a);
+
+// ---------- CSS / JS ----------
+const css = fs.readFileSync(path.join(BASE, 'src', 'style.css'), 'utf8');
+
+const jsGames = [...games].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+const gamesJson = gamesJsON();
+
+function gamesJsON() {
+  return JSON.stringify(
+    jsGames.map((g) => ({
+      name: g.name,
+      slug: g.slug,
+      score: g.score,
+      playtime: g.playtime,
+      date: g.date,
+      genre: g.genre,
+      tags: g.tags,
+      color: scoreColor(g.score),
+      cover: hasThumb(g.slug) ? `images/thumbs/${g.slug}.jpg` : null
+    })),
+    null,
+    0
+  );
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  initGenreButtons();
-  applyFilters();
-  document.getElementById('search').addEventListener('input', applyFilters);
-  document.getElementById('minScore').addEventListener('input', () => {
-    document.getElementById('scoreValue').textContent = document.getElementById('minScore').value;
-    applyFilters();
-  });
-  document.getElementById('maxScore').addEventListener('input', () => {
-    document.getElementById('maxScoreValue').textContent = document.getElementById('maxScore').value;
-    applyFilters();
-  });
-  document.getElementById('sortFilter').addEventListener('change', applyFilters);
-  document.getElementById('yearFilter').addEventListener('change', applyFilters);
-
-  document.getElementById('filterToggle').addEventListener('click', () => toggleFilters(true));
-  document.getElementById('filterClose').addEventListener('click', () => toggleFilters(false));
-  document.getElementById('filterBackdrop').addEventListener('click', () => toggleFilters(false));
-});`;
-
-// ---------- GENRE LIST ----------
-const allGenres = [...new Set(games.map(g => g.genre))].sort();
+const js = fs
+  .readFileSync(path.join(BASE, 'src', 'main.js'), 'utf8')
+  .replace('/*__GAMES__*/[]', () => gamesJson);
 
 // ---------- GAME PAGE GENERATOR ----------
-function gamePageHTML(g, prevSlug, nextSlug) {
+function gamePageHTML(g, prev, next) {
   const color = scoreColor(g.score);
+  const scoreText = g.score.toFixed(1);
+  const label = scoreLabel(g.score);
+  const thumb = hasThumb(g.slug);
+  const cover = thumb
+    ? `      <img class="detail-hero__media" src="../images/thumbs/${g.slug}.jpg" alt="" width="640" height="360">\n`
+    : '';
+  const description = excerpt(g.summary);
 
-  const prevLabel = prevSlug ? prevSlug.replace(/-/g, ' ') : '';
-  const nextLabel = nextSlug ? nextSlug.replace(/-/g, ' ') : '';
+  const prevBtn = prev
+    ? `<a href="${prev.slug}.html" class="game-nav-link game-nav-prev">
+          <span class="nav-label">&larr; Previous</span>
+          <span class="nav-name">${escapeHtml(prev.name)}</span>
+        </a>`
+    : `<span class="game-nav-link game-nav-prev game-nav-disabled">
+          <span class="nav-label">&larr; Previous</span>
+          <span class="nav-name">Start of the log</span>
+        </span>`;
 
-  const prevBtn = prevSlug
-    ? `<a href="${prevSlug}.html" class="game-nav-link game-nav-prev">&larr; ${prevLabel}</a>`
-    : `<span class="game-nav-link game-nav-prev game-nav-disabled">&larr; Previous</span>`;
+  const nextBtn = next
+    ? `<a href="${next.slug}.html" class="game-nav-link game-nav-next">
+          <span class="nav-label">Next &rarr;</span>
+          <span class="nav-name">${escapeHtml(next.name)}</span>
+        </a>`
+    : `<span class="game-nav-link game-nav-next game-nav-disabled">
+          <span class="nav-label">Next &rarr;</span>
+          <span class="nav-name">Latest review</span>
+        </span>`;
 
-  const nextBtn = nextSlug
-    ? `<a href="${nextSlug}.html" class="game-nav-link game-nav-next">${nextLabel} &rarr;</a>`
-    : `<span class="game-nav-link game-nav-next game-nav-disabled">Next &rarr;</span>`;
+  const tagsHTML = g.tags
+    .map(
+      (t) =>
+        `<a class="tag" href="../index.html?q=${encodeURIComponent(t)}">#${escapeHtml(t)}</a>`
+    )
+    .join('\n          ');
+
+  const screenshots = slugToScreenshots[g.slug] || [];
+  const shotsHTML = screenshots.length
+    ? `      <section class="review-section" aria-labelledby="screens-title">
+        <h2 id="screens-title">Screenshots</h2>
+        <div class="screenshot-grid">
+${screenshots
+  .map((f, i) => {
+    const isVideo = /\.(mp4|webm)$/i.test(f);
+    const src = `../jogos/${g.slug}/Screenshots/${f.split('/').map(encodeURIComponent).join('/')}`;
+    return isVideo
+      ? `          <video src="${src}" muted loop playsinline preload="metadata" aria-label="${escapeHtml(g.name)} clip ${i + 1}"></video>`
+      : `          <img src="${src}" alt="${escapeHtml(g.name)} screenshot ${i + 1}" loading="lazy" decoding="async">`;
+  })
+  .join('\n')}
+        </div>
+      </section>
+
+      <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" tabindex="-1">
+        <button type="button" class="lightbox-close" aria-label="Close viewer">&times;</button>
+        <button type="button" class="lightbox-prev" aria-label="Previous screenshot">&#10094;</button>
+        <button type="button" class="lightbox-next" aria-label="Next screenshot">&#10095;</button>
+        <div class="lightbox-content" id="lightboxContent"></div>
+        <div class="lightbox-counter" id="lightboxCounter" aria-live="polite"></div>
+      </div>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${g.name} — BPD | Quest Log</title>
+  <title>${escapeHtml(g.name)} — ${SITE_TITLE}</title>
+  <meta name="description" content="${escapeHtml(description)}">
+  <meta name="theme-color" content="#0b0b14">
+  <link rel="icon" type="image/png" href="../images/favicon.png">
+  <link rel="canonical" href="${SITE_URL}/games/${g.slug}.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="${SITE_TITLE}">
+  <meta property="og:title" content="${escapeHtml(g.name)} — ${SITE_TITLE}">
+  <meta property="og:description" content="${escapeHtml(description)}">
+  ${thumb ? `<meta property="og:image" content="${SITE_URL}/images/thumbs/${g.slug}.jpg">` : ''}
+  <meta name="twitter:card" content="summary_large_image">
+  ${FONT_LINKS}
   <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Review","itemReviewed":{"@type":"VideoGame","name":${JSON.stringify(g.name)},"genre":${JSON.stringify(g.genre)}},"reviewRating":{"@type":"Rating","ratingValue":${g.score},"bestRating":10,"worstRating":0},"author":{"@type":"Person","name":"Blendhon_PD"},"datePublished":${JSON.stringify(new Date(parseDate(g.date)).toISOString().slice(0, 10))},"reviewBody":${JSON.stringify(excerpt(g.summary, 400))}}
+  </script>
 </head>
-<body>
-  <div class="container">
-    <div class="game-detail">
-      <a href="../index.html" class="back-link">&larr; Back to all games</a>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="../index.html">
+      <img src="../images/logo.png" class="site-logo" alt="" width="40" height="40">
+      <span>BPD <span class="brand-sep">|</span> Quest Log</span>
+    </a>
+    <div class="header-meta">
+      <a class="back-link" href="../index.html">&larr; All games</a>
+    </div>
+  </header>
 
-      <div class="detail-header">
-        <div class="detail-score" style="color:${color}">${g.score}${scoreEmoji(g.score)}</div>
-        <h1>${g.name}</h1>
-        <div class="detail-stats">
-          <div class="detail-stat">
-            <span class="value">${g.playtime}</span>
-            <span class="label">Playtime</span>
+  <main class="container" id="main">
+    <article class="game-detail">
+      <div class="detail-hero${thumb ? '' : ' detail-hero--fallback'}">
+${cover}        <div class="detail-hero__overlay">
+          <div class="detail-hero__kicker">
+            <span>${escapeHtml(g.genre)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(g.date)}</span>
           </div>
-          <div class="detail-stat">
-            <span class="value">${g.date}</span>
-            <span class="label">Completed</span>
-          </div>
-          <div class="detail-stat">
-            <span class="value" style="color:${color}">${g.genre}</span>
-            <span class="label">Genre</span>
-          </div>
+          <h1>${escapeHtml(g.name)}</h1>
+          <div class="detail-score" style="--score-color:${color}">${scoreText}<small>${label}</small></div>
         </div>
       </div>
 
-      <div class="review-section">
+      <div class="detail-stats">
+        <div class="detail-stat">
+          <span class="label">Playtime</span>
+          <span class="value">${escapeHtml(g.playtime)}</span>
+        </div>
+        <div class="detail-stat">
+          <span class="label">Completed</span>
+          <span class="value">${escapeHtml(g.date)}</span>
+        </div>
+        <div class="detail-stat">
+          <span class="label">Genre</span>
+          <a class="value" href="../index.html?genre=${encodeURIComponent(g.genre)}">${escapeHtml(g.genre)}</a>
+        </div>
+      </div>
+
+      <div class="detail-topbar">
+        <div class="lang-tabs" role="tablist" aria-label="Review language">
+          <button type="button" class="lang-tab" role="tab" id="tab-en" aria-controls="panel-en" aria-selected="true" data-lang="en">English</button>
+          <button type="button" class="lang-tab" role="tab" id="tab-pt" aria-controls="panel-pt" aria-selected="false" data-lang="pt">Português</button>
+        </div>
+      </div>
+
+      <section class="review-section" id="panel-en" role="tabpanel" aria-labelledby="tab-en" data-lang-panel="en">
         <h2>Summary</h2>
-        <p>${g.summary}</p>
-      </div>
+${paragraphs(g.summary)}
+      </section>
 
-      <div class="review-section">
+      <section class="review-section" id="panel-pt" role="tabpanel" aria-labelledby="tab-pt" data-lang-panel="pt" hidden>
         <h2>Resumo</h2>
-        <p>${g.resumo}</p>
+${paragraphs(g.resumo)}
+      </section>
+
+${shotsHTML}
+
+      <div class="tags" aria-label="Tags">
+          ${tagsHTML}
       </div>
 
-      ${(() => {
-        const ss = slugToScreenshots[g.slug];
-        if (!ss || ss.length === 0) return '';
-        const items = ss.map((f, i) => {
-          const isVideo = /\.(mp4|webm)$/i.test(f);
-          const src = `../jogos/${g.slug}/Screenshots/${f.split('/').map(encodeURIComponent).join('/')}`;
-          if (isVideo) {
-            return `          <video src="${src}" muted loop playsinline preload="metadata"></video>`;
-          }
-          return `          <img src="${src}" alt="${g.name} screenshot ${i + 1}" loading="lazy">`;
-        }).join('\n');
-        return `<div class="review-section">
-        <h2>Screenshots</h2>
-        <div class="screenshot-grid">
-${items}
-        </div>
-      </div>
-
-      <div class="lightbox-overlay" id="lightbox">
-        <span class="lightbox-close">&times;</span>
-        <span class="lightbox-prev">&#10094;</span>
-        <span class="lightbox-next">&#10095;</span>
-        <div class="lightbox-content" id="lightboxContent"></div>
-        <div class="lightbox-counter" id="lightboxCounter"></div>
-      </div>`;
-      })()}
-
-      <div class="tags">
-        ${g.tags.map(t => `<span class="tag">#${t}</span>`).join('')}
-      </div>
-
-      <div class="game-nav">
+      <nav class="game-nav" aria-label="Game navigation">
         ${prevBtn}
         ${nextBtn}
-      </div>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; ${new Date().getFullYear()} BPD Plays · Built with a lot of coffee</p>
+      <nav class="footer-links" aria-label="Social">
+        <a href="https://www.instagram.com/blendhon_pd/" target="_blank" rel="noopener">Instagram</a>
+        <a href="../index.html">All games</a>
+        <a href="#top">Back to top</a>
+      </nav>
     </div>
-  </div>
+  </footer>
 
   <script>
-    document.addEventListener('keydown', function(e) {
+    // ----- language tabs -----
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.lang-tab'));
+      var panels = Array.prototype.slice.call(document.querySelectorAll('[data-lang-panel]'));
+      if (!tabs.length) return;
+
+      function setLang(lang) {
+        tabs.forEach(function (tab) {
+          tab.setAttribute('aria-selected', String(tab.dataset.lang === lang));
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.dataset.langPanel !== lang;
+        });
+        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+        try { localStorage.setItem('bpd-lang', lang); } catch (e) {}
+      }
+
+      var stored = 'en';
+      try { stored = localStorage.getItem('bpd-lang') || 'en'; } catch (e) {}
+      setLang(stored);
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { setLang(tab.dataset.lang); });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          var i = tabs.indexOf(tab);
+          var next = tabs[(i + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          setLang(next.dataset.lang);
+        });
+      });
+    })();
+
+    // ----- arrow keys between games -----
+    document.addEventListener('keydown', function (e) {
       if (document.getElementById('lightbox') && document.getElementById('lightbox').classList.contains('active')) return;
+      if (e.target && /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
       if (e.key === 'ArrowLeft') {
-        var prev = document.querySelector('.game-nav-prev');
-        if (prev && prev.tagName === 'A') prev.click();
+        var prev = document.querySelector('a.game-nav-prev');
+        if (prev) prev.click();
       }
       if (e.key === 'ArrowRight') {
-        var next = document.querySelector('.game-nav-next');
-        if (next && next.tagName === 'A') next.click();
+        var next = document.querySelector('a.game-nav-next');
+        if (next) next.click();
       }
     });
-    (function() {
+
+    (function () {
       var tsX = 0, tsY = 0;
-      document.addEventListener('touchstart', function(e) {
+      document.addEventListener('touchstart', function (e) {
         if (e.touches.length === 1) { tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; }
       }, { passive: true });
-      document.addEventListener('touchend', function(e) {
+      document.addEventListener('touchend', function (e) {
         if (document.getElementById('lightbox') && document.getElementById('lightbox').classList.contains('active')) return;
         var dx = e.changedTouches[0].clientX - tsX;
         var dy = e.changedTouches[0].clientY - tsY;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-          if (dx < 0) { var n = document.querySelector('.game-nav-next'); if (n && n.tagName === 'A') n.click(); }
-          else { var p = document.querySelector('.game-nav-prev'); if (p && p.tagName === 'A') p.click(); }
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx < 0) { var n = document.querySelector('a.game-nav-next'); if (n) n.click(); }
+          else { var p = document.querySelector('a.game-nav-prev'); if (p) p.click(); }
         }
       }, { passive: true });
     })();
-  </script>
-  <script>
-    (function() {
-      var items = document.querySelectorAll('.screenshot-grid > *');
+
+    // ----- lightbox -----
+    (function () {
+      var items = Array.prototype.slice.call(document.querySelectorAll('.screenshot-grid > *'));
       var lightbox = document.getElementById('lightbox');
+      if (!lightbox || !items.length) return;
+
       var content = document.getElementById('lightboxContent');
       var counter = document.getElementById('lightboxCounter');
+      var closeBtn = lightbox.querySelector('.lightbox-close');
+      var prevBtn = lightbox.querySelector('.lightbox-prev');
+      var nextBtn = lightbox.querySelector('.lightbox-next');
       var idx = 0;
       var zoom = 1;
-      if (!lightbox || items.length === 0) return;
-      items.forEach(function(item, i) {
-        item.addEventListener('click', function() { idx = i; open(); });
+      var lastFocus = null;
+
+      items.forEach(function (item, i) {
+        item.addEventListener('click', function () { idx = i; open(); });
+        item.setAttribute('tabindex', '0');
+        item.setAttribute('role', 'button');
+        item.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); idx = i; open(); }
+        });
       });
-      function open() { zoom = 1; content.style.transform = 'scale(1)'; lightbox.classList.add('active'); update(); }
-      function close() { lightbox.classList.remove('active'); stopVideo(); }
+
+      function open() {
+        lastFocus = document.activeElement;
+        zoom = 1;
+        content.style.transform = 'scale(1)';
+        lightbox.classList.add('active');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        update();
+        closeBtn.focus();
+      }
+
+      function close() {
+        lightbox.classList.remove('active');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        stopVideo();
+        if (lastFocus) lastFocus.focus();
+      }
+
       function stopVideo() {
         var vid = content.querySelector('video');
-        if (vid) { vid.pause(); vid.src = ''; content.innerHTML = ''; }
+        if (vid) { vid.pause(); vid.src = ''; }
+        content.innerHTML = '';
       }
+
       function update() {
         stopVideo();
         var item = items[idx];
@@ -1349,51 +887,54 @@ ${items}
           v.autoplay = true;
           v.muted = true;
           v.loop = true;
-          v.playsinline = true;
-          v.onloadedmetadata = function() {
-            var maxW = window.innerWidth * 0.75;
-            var maxH = window.innerHeight * 0.85;
-            var scale = Math.min(maxW / this.videoWidth, maxH / this.videoHeight);
-            this.width = Math.round(this.videoWidth * scale);
-            this.height = Math.round(this.videoHeight * scale);
-          };
-          v.src = item.src;
-          content.innerHTML = '';
+          v.playsInline = true;
+          v.src = item.currentSrc || item.src;
           content.appendChild(v);
         } else {
-          content.innerHTML = '<img src="' + item.src + '" alt="' + item.alt + '" class="lightbox-img">';
+          var img = document.createElement('img');
+          img.className = 'lightbox-img';
+          img.src = item.currentSrc || item.src;
+          img.alt = item.alt || '';
+          content.appendChild(img);
         }
         counter.textContent = (idx + 1) + ' / ' + items.length;
       }
-      function prev() { idx = (idx - 1 + items.length) % items.length; update(); zoom = 1; content.style.transform = 'scale(1)'; }
-      function next() { idx = (idx + 1) % items.length; update(); zoom = 1; content.style.transform = 'scale(1)'; }
-      document.querySelector('.lightbox-close').addEventListener('click', function() { close(); });
-      document.querySelector('.lightbox-prev').addEventListener('click', function(e) { e.stopPropagation(); prev(); });
-      document.querySelector('.lightbox-next').addEventListener('click', function(e) { e.stopPropagation(); next(); });
-      lightbox.addEventListener('click', function(e) { if (e.target === lightbox) close(); });
-      content.addEventListener('wheel', function(e) {
+
+      function prev() { idx = (idx - 1 + items.length) % items.length; update(); }
+      function next() { idx = (idx + 1) % items.length; update(); }
+
+      closeBtn.addEventListener('click', close);
+      prevBtn.addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+      nextBtn.addEventListener('click', function (e) { e.stopPropagation(); next(); });
+      lightbox.addEventListener('click', function (e) { if (e.target === lightbox) close(); });
+
+      content.addEventListener('wheel', function (e) {
         e.preventDefault();
-        if (e.deltaY < 0) {
-          zoom = Math.min(zoom + 0.2, 5);
-        } else {
-          zoom = Math.max(zoom - 0.2, 0.5);
-        }
+        zoom = e.deltaY < 0 ? Math.min(zoom + 0.2, 5) : Math.max(zoom - 0.2, 0.5);
         content.style.transform = 'scale(' + zoom + ')';
       }, { passive: false });
-      document.addEventListener('keydown', function(e) {
+
+      document.addEventListener('keydown', function (e) {
         if (!lightbox.classList.contains('active')) return;
         if (e.key === 'Escape') close();
         if (e.key === 'ArrowLeft') prev();
         if (e.key === 'ArrowRight') next();
+        if (e.key === 'Tab') {
+          var focusables = [closeBtn, prevBtn, nextBtn];
+          var i = focusables.indexOf(document.activeElement);
+          e.preventDefault();
+          focusables[(i + (e.shiftKey ? focusables.length - 1 : 1)) % focusables.length].focus();
+        }
       });
+
       var lx = 0, ly = 0;
-      lightbox.addEventListener('touchstart', function(e) {
+      lightbox.addEventListener('touchstart', function (e) {
         lx = e.touches[0].clientX; ly = e.touches[0].clientY;
       }, { passive: true });
-      lightbox.addEventListener('touchend', function(e) {
+      lightbox.addEventListener('touchend', function (e) {
         var dx = e.changedTouches[0].clientX - lx;
         var dy = e.changedTouches[0].clientY - ly;
-        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
           if (dx < 0) next(); else prev();
         }
       }, { passive: true });
@@ -1403,112 +944,197 @@ ${items}
 </html>`;
 }
 
-// ---------- WRITE FILES ----------
-// Create output directories
-fs.mkdirSync(path.join(BASE, 'css'), { recursive: true });
-fs.mkdirSync(path.join(BASE, 'js'), { recursive: true });
-fs.mkdirSync(path.join(BASE, 'games'), { recursive: true });
+// ---------- INDEX ----------
+const genreOptions = allGenres
+  .map((g) => `        <option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
+  .join('\n');
 
-// CSS
-fs.writeFileSync(path.join(BASE, 'css', 'style.css'), css, 'utf8');
+const yearOptions = allYears
+  .map((y) => `        <option value="${y}">${y}</option>`)
+  .join('\n');
 
-// JS
-fs.writeFileSync(path.join(BASE, 'js', 'main.js'), js, 'utf8');
-
-// Game pages
-const navOrder = [...games].sort((a, b) => {
-  const months = { 'Jan':0,'Feb':1,'Mar':2,'Apr':3,'May':4,'Jun':5,'Jul':6,'Aug':7,'Sep':8,'Oct':9,'Nov':10,'Dec':11 };
-  const parse = (s) => { const x = s.split(/[\s,]+/); return new Date(+x[2], months[x[0].slice(0,3)], +x[1]); };
-  return parse(b.date) - parse(a.date);
-});
-const slugToNav = {};
-navOrder.forEach((g, i) => {
-  slugToNav[g.slug] = {
-    prevSlug: i > 0 ? navOrder[i - 1].slug : null,
-    nextSlug: i < navOrder.length - 1 ? navOrder[i + 1].slug : null
-  };
-});
-games.forEach(g => {
-  const { prevSlug, nextSlug } = slugToNav[g.slug];
-  fs.writeFileSync(path.join(BASE, 'games', `${g.slug}.html`), gamePageHTML(g, prevSlug, nextSlug), 'utf8');
-});
-
-// Index page
 const indexHTML = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BPD | Quest Log — Game Reviews</title>
+  <title>${SITE_TITLE} — Game Reviews</title>
+  <meta name="description" content="${escapeHtml(SITE_DESCRIPTION)}">
+  <meta name="theme-color" content="#0b0b14">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="canonical" href="${SITE_URL}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${SITE_TITLE}">
+  <meta property="og:title" content="${SITE_TITLE} — Game Reviews">
+  <meta property="og:description" content="${escapeHtml(SITE_DESCRIPTION)}">
+  <meta property="og:image" content="${SITE_URL}/images/logo.png">
+  <meta name="twitter:card" content="summary_large_image">
+  ${FONT_LINKS}
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="filter-backdrop" id="filterBackdrop"></div>
-  <button class="filter-toggle" id="filterToggle">☰</button>
-  <div class="container">
-    <div class="header">
-      <div style="display:flex;align-items:center;justify-content:center;gap:12px">
-        <img src="images/logo.png" class="site-logo" alt="BPD" style="height:40px">
-        <h1>BPD | Quest Log</h1>
-      </div>
-      <p>Game reviews by Blendhon_PD &mdash; ${games.length} games completed</p>
-    </div>
 
-    <div class="filters" id="filterPanel">
-      <button class="filter-close" id="filterClose">&times;</button>
-      <label>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" class="site-logo" alt="" width="40" height="40">
+      <span>BPD <span class="brand-sep">|</span> Quest Log</span>
+    </a>
+    <div class="header-meta">
+      <p class="tagline">Reviews by Blendhon_PD · <strong>${games.length}</strong> games completed</p>
+      <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">
+        <span aria-hidden="true">☰</span> Filters
+        <span class="filter-count-badge" id="filterCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <div class="filters" id="filterPanel" role="search" aria-label="Filter games">
+      <button type="button" class="filter-close" id="filterClose" aria-label="Close filters">&times;</button>
+
+      <label class="search-field">
         Search
-        <input type="text" id="search" placeholder="Search games...">
+        <span class="search-wrap">
+          <input type="text" id="search" placeholder="Search games, genres or tags..." autocomplete="off">
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+        </span>
       </label>
+
       <label>
         Min Score
-        <div style="display:flex;align-items:center;gap:8px">
-          <input type="range" id="minScore" min="0" max="10" step="0.1" value="0" style="min-width:120px">
-          <span id="scoreValue" style="font-weight:700">0</span>
-        </div>
+        <span class="range-group">
+          <input type="range" id="minScore" min="0" max="10" step="0.1" value="0" aria-label="Minimum score">
+          <output id="scoreValue" for="minScore">0</output>
+        </span>
       </label>
+
       <label>
         Max Score
-        <div style="display:flex;align-items:center;gap:8px">
-          <input type="range" id="maxScore" min="0" max="10" step="0.1" value="10" style="min-width:120px">
-          <span id="maxScoreValue" style="font-weight:700">10</span>
-        </div>
+        <span class="range-group">
+          <input type="range" id="maxScore" min="0" max="10" step="0.1" value="10" aria-label="Maximum score">
+          <output id="maxScoreValue" for="maxScore">10</output>
+        </span>
       </label>
+
       <label>
         Sort
         <select id="sortFilter">
-        <option value="date">Date (Newest)</option>
-        <option value="date-asc">Date (Oldest)</option>
-        <option value="name">Name (A-Z)</option>
-        <option value="name-desc">Name (Z-A)</option>
-        <option value="score-desc">Score (High to Low)</option>
-        <option value="score-asc">Score (Low to High)</option>
-      </select>
+          <option value="date">Date (Newest)</option>
+          <option value="date-asc">Date (Oldest)</option>
+          <option value="name">Name (A-Z)</option>
+          <option value="name-desc">Name (Z-A)</option>
+          <option value="score-desc">Score (High to Low)</option>
+          <option value="score-asc">Score (Low to High)</option>
+        </select>
       </label>
+
       <label>
         Year
         <select id="yearFilter">
           <option value="">All Years</option>
-          <option value="2025">2025</option>
-          <option value="2026">2026</option>
+${yearOptions}
         </select>
       </label>
-      <label style="flex:1;min-width:100%">
-        Genre Quick Filter
-        <div class="filter-buttons" id="genreButtons"></div>
-      </label>
+
+      <div class="filter-field genre-field">
+        <span id="genreLabel">Genre</span>
+        <div class="filter-buttons" id="genreButtons" role="group" aria-labelledby="genreLabel"></div>
+      </div>
+
+      <div class="filters-actions">
+        <button type="button" class="ghost-btn" id="resetFilters">Clear filters</button>
+      </div>
     </div>
+
+    <div class="results-bar">
+      <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+      <div class="active-chips" id="activeChips"></div>
+    </div>
+
     <div class="games-grid" id="gamesGrid"></div>
-  </div>
+
+    <div class="empty-state" id="emptyState" hidden>
+      <strong>No games found</strong>
+      <p>Try adjusting the filters or searching for another title.</p>
+      <button type="button" class="ghost-btn">Clear filters</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>&copy; ${new Date().getFullYear()} BPD Plays · ${games.length} reviews</p>
+      <nav class="footer-links" aria-label="Social">
+        <a href="https://www.instagram.com/blendhon_pd/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#top">Back to top</a>
+      </nav>
+    </div>
+  </footer>
 
   <script src="js/main.js"></script>
 </body>
 </html>`;
 
+// ---------- 404 ----------
+const notFoundHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page not found — ${SITE_TITLE}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b14">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  ${FONT_LINKS}
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <img src="images/logo.png" class="site-logo" alt="" width="40" height="40">
+      <span>BPD <span class="brand-sep">|</span> Quest Log</span>
+    </a>
+  </header>
+  <main class="container">
+    <div class="empty-state" style="margin-top:60px">
+      <strong style="font-size:3rem;color:var(--accent)">404</strong>
+      <strong>This quest log entry doesn't exist</strong>
+      <p>The page you're looking for was moved or never existed.</p>
+      <a class="ghost-btn" href="index.html" style="text-decoration:none">Back to all games</a>
+    </div>
+  </main>
+</body>
+</html>`;
+
+// ---------- WRITE FILES ----------
+fs.mkdirSync(path.join(BASE, 'css'), { recursive: true });
+fs.mkdirSync(path.join(BASE, 'js'), { recursive: true });
+fs.mkdirSync(path.join(BASE, 'games'), { recursive: true });
+
+fs.writeFileSync(path.join(BASE, 'css', 'style.css'), css, 'utf8');
+fs.writeFileSync(path.join(BASE, 'js', 'main.js'), js, 'utf8');
+
+const navOrder = [...games].sort((a, b) => parseDate(b.date) - parseDate(a.date));
+const slugToNav = {};
+navOrder.forEach((g, i) => {
+  slugToNav[g.slug] = {
+    prev: i > 0 ? { slug: navOrder[i - 1].slug, name: navOrder[i - 1].name } : null,
+    next: i < navOrder.length - 1 ? { slug: navOrder[i + 1].slug, name: navOrder[i + 1].name } : null
+  };
+});
+
+games.forEach((g) => {
+  const { prev, next } = slugToNav[g.slug];
+  fs.writeFileSync(path.join(BASE, 'games', `${g.slug}.html`), gamePageHTML(g, prev, next), 'utf8');
+});
+
 fs.writeFileSync(path.join(BASE, 'index.html'), indexHTML, 'utf8');
+fs.writeFileSync(path.join(BASE, '404.html'), notFoundHTML, 'utf8');
 
 console.log('Done! Generated:');
-console.log(`  - index.html`);
-console.log(`  - css/style.css`);
-console.log(`  - js/main.js`);
+console.log('  - index.html');
+console.log('  - 404.html');
+console.log('  - css/style.css');
+console.log('  - js/main.js');
 console.log(`  - games/ (${games.length} pages)`);
