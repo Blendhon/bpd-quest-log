@@ -621,6 +621,10 @@ input[type='range']::-moz-range-thumb {
   text-align: center;
 }
 
+.empty-state[hidden] {
+  display: none;
+}
+
 .empty-state strong {
   color: var(--text);
   font-family: var(--font-display);
@@ -722,6 +726,20 @@ input[type='range']::-moz-range-thumb {
   align-items: center;
   justify-content: center;
   background: linear-gradient(135deg, #232346, #3a2350);
+}
+
+/* escurece levemente a arte para dar contraste às logos claras */
+.detail-hero__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 11, 20, 0.18), rgba(11, 11, 20, 0.42));
+}
+
+.detail-hero__art--fallback::after {
+  display: none;
 }
 
 .detail-hero__initials {

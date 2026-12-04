@@ -9,8 +9,4 @@ Coloque aqui a logo de cada jogo, usando **o mesmo slug da página** (`games/<sl
 - Para **substituir** uma logo existente: troque o arquivo mantendo o nome.
 - Para **adicionar** uma logo nova: coloque o arquivo e rode `node generate.js` para o site passar a enxergá-la.
 
-Jogos ainda sem logo (usam o screenshot como capa no momento):
-
-- simple-2000-vol105 (mantido de propósito com o screenshot)
-- dumb-ways-to-draw
-- control-im-not-coming-back
+Todos os 42 jogos têm logo no momento. Algumas vieram sem transparência (arte de capa) e por isso aparecem como um pequeno cartão/postal — é só substituir o arquivo se quiser trocar.
