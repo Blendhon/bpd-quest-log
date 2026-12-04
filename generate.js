@@ -480,9 +480,15 @@ function getScreenshotsFromJogos(slug) {
       }
     }
   } catch (e) { return files; }
+  // Usa o número entre parênteses no fim do nome (ex.: "Game (12).jpg" -> 12),
+  // para não confundir com dígitos que fazem parte do título do arquivo.
+  const shotNumber = (name) => {
+    const matches = [...name.matchAll(/\((\d+)\)/g)];
+    return matches.length ? parseInt(matches[matches.length - 1][1], 10) : 0;
+  };
   return files.sort((a, b) => {
-    const numA = parseInt(a.match(/(\d+)/)?.[1] || 0);
-    const numB = parseInt(b.match(/(\d+)/)?.[1] || 0);
+    const numA = shotNumber(a);
+    const numB = shotNumber(b);
     if (numA !== numB) return numA - numB;
     return a.localeCompare(b);
   });

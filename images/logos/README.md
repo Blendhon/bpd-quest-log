@@ -11,16 +11,7 @@ Coloque aqui a logo de cada jogo, usando **o mesmo slug da página** (`games/<sl
 
 Jogos ainda sem logo (usam o screenshot como capa no momento):
 
-- tomb-raider-the-prophecy
-- tomb-raider-anniversary
-- halo-combat-evolved-anniversary
-- god-of-war-iii
-- simple-2000-vol105
-- super-mario-world
+- god-of-war-iii (mantido de propósito com o screenshot)
+- simple-2000-vol105 (mantido de propósito com o screenshot)
 - dumb-ways-to-draw
-- a-little-to-the-left-cupboards-drawers
-- the-unfinished-swan
-- resident-evil-code-veronica-x
-- gears-of-war-reloaded
-- halo-campaign-evolved
 - control-im-not-coming-back
