@@ -62,11 +62,6 @@ const elements = {
 /* ---------------- rendering ---------------- */
 
 function coverMarkup(game) {
-  if (game.cover) {
-    return `<div class="card-cover">
-        <img src="${game.cover}" alt="" width="640" height="360" loading="lazy" decoding="async">
-      </div>`;
-  }
   const initials = game.name
     .replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '')
     .split(/\s+/)
@@ -75,6 +70,22 @@ function coverMarkup(game) {
     .map((w) => w[0])
     .join('')
     .toUpperCase();
+
+  if (game.logo) {
+    const backdrop = game.cover
+      ? `<img class="card-cover__bg" src="${game.cover}" alt="" width="640" height="800" loading="lazy" decoding="async">`
+      : '';
+    return `<div class="card-cover card-cover--logo" aria-hidden="true">
+        ${backdrop}
+        <img class="card-cover__logo" src="${game.logo}" alt="" loading="lazy" decoding="async">
+      </div>`;
+  }
+
+  if (game.cover) {
+    return `<div class="card-cover">
+        <img src="${game.cover}" alt="" width="640" height="800" loading="lazy" decoding="async">
+      </div>`;
+  }
 
   return `<div class="card-cover card-cover--fallback" aria-hidden="true"><span>${initials}</span></div>`;
 }

@@ -431,8 +431,8 @@ input[type='range']::-moz-range-thumb {
 
 .games-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
 }
 
 .game-card {
@@ -454,7 +454,7 @@ input[type='range']::-moz-range-thumb {
 
 .card-cover {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--surface-2);
 }
@@ -466,8 +466,37 @@ input[type='range']::-moz-range-thumb {
   transition: transform 0.6s var(--ease);
 }
 
-.game-card:hover .card-cover img {
+.game-card:hover .card-cover > img:not(.card-cover__logo) {
   transform: scale(1.06);
+}
+
+/* capa com logo: screenshot desfocada ao fundo + logo nítida */
+.card-cover__bg {
+  position: absolute;
+  inset: 0;
+  filter: blur(16px) brightness(0.5) saturate(1.1);
+  transform: scale(1.18);
+}
+
+.card-cover--logo::after {
+  background: linear-gradient(180deg, rgba(11, 11, 20, 0.1), rgba(11, 11, 20, 0.5));
+}
+
+.card-cover .card-cover__logo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 76%;
+  height: auto;
+  max-height: 46%;
+  margin: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65));
+  transition: transform 0.5s var(--ease);
+}
+
+.game-card:hover .card-cover__logo {
+  transform: scale(1.04);
 }
 
 .card-cover::after {
@@ -672,7 +701,8 @@ input[type='range']::-moz-range-thumb {
 }
 
 .detail-hero {
-  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 300px) 1fr;
   border-radius: var(--radius-lg);
   overflow: hidden;
   border: 1px solid var(--border);
@@ -680,36 +710,59 @@ input[type='range']::-moz-range-thumb {
   background: var(--surface-2);
 }
 
-.detail-hero__media {
-  aspect-ratio: 21 / 8;
+.detail-hero__art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.detail-hero__art--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #232346, #3a2350);
+}
+
+.detail-hero__initials {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.16);
+  letter-spacing: 0.06em;
+}
+
+.detail-hero__media,
+.detail-hero__bg {
+  position: absolute;
+  inset: 0;
   width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
-.detail-hero--fallback .detail-hero__media {
-  display: none;
+.detail-hero__bg {
+  filter: blur(18px) brightness(0.5) saturate(1.1);
+  transform: scale(1.2);
 }
 
-.detail-hero--fallback {
-  background: linear-gradient(135deg, #232346, #3a2350);
-  min-height: 180px;
-}
-
-.detail-hero--fallback .detail-hero__overlay {
-  position: static;
-  background: none;
-  padding: 30px 26px;
-}
-
-.detail-hero__overlay {
+.detail-hero__logo {
   position: absolute;
   inset: 0;
+  z-index: 2;
+  width: 78%;
+  max-height: 46%;
+  margin: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65));
+}
+
+.detail-hero__info {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  gap: 10px;
-  padding: 24px;
-  background: linear-gradient(180deg, rgba(11, 11, 20, 0.1) 20%, rgba(11, 11, 20, 0.92) 100%);
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 32px;
 }
 
 .detail-hero__kicker {
@@ -938,13 +991,13 @@ input[type='range']::-moz-range-thumb {
 
 .screenshot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
 }
 
 .screenshot-grid > * {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   border-radius: 10px;
   cursor: zoom-in;
@@ -1227,8 +1280,35 @@ input[type='range']::-moz-range-thumb {
   }
 
   .games-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .card-body {
+    padding: 12px 13px 14px;
+    gap: 8px;
+  }
+
+  .card-body h2 {
+    font-size: 0.95rem;
+  }
+
+  .genre-tag {
+    font-size: 0.7rem;
+    padding: 3px 9px;
+  }
+
+  .card-body .meta {
+    gap: 8px;
+    font-size: 0.72rem;
+  }
+
+  .score-badge {
+    top: 8px;
+    right: 8px;
+    min-width: 40px;
+    height: 40px;
+    font-size: 0.88rem;
   }
 
   .results-bar {
@@ -1243,12 +1323,17 @@ input[type='range']::-moz-range-thumb {
     padding: 20px 18px;
   }
 
-  .detail-hero__overlay {
-    padding: 18px;
+  .detail-hero {
+    grid-template-columns: 1fr;
   }
 
-  .detail-hero__media {
-    aspect-ratio: 16 / 9;
+  .detail-hero__info {
+    padding: 22px 20px;
+  }
+
+  .detail-hero__art {
+    aspect-ratio: 4 / 5;
+    max-height: 62vh;
   }
 
   .screenshot-grid {

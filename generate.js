@@ -456,7 +456,7 @@ const games = [
   {
     name: "Mario Kart 8 Deluxe (+ Booster Course Pass)",
     slug: "mario-kart-8-deluxe",
-    score: 9.0,
+    score: 10.0,
     playtime: "7.2 hours (Base: 3.4h | DLC: 3.8h)",
     date: "Dec 3, 2026",
     genre: "Racing",
@@ -580,6 +580,18 @@ function hasThumb(slug) {
   return fs.existsSync(path.join(thumbsDir, `${slug}.jpg`));
 }
 
+// Logos quadradas/transparentes em images/logos/<slug>.(png|webp|jpg).
+// Basta soltar/substituir o arquivo com o slug do jogo e rodar `node generate.js`.
+const logosDir = path.join(BASE, 'images', 'logos');
+const LOGO_EXTENSIONS = ['png', 'webp', 'jpg', 'jpeg'];
+function findLogo(slug) {
+  for (const ext of LOGO_EXTENSIONS) {
+    const relative = `images/logos/${slug}.${ext}`;
+    if (fs.existsSync(path.join(BASE, 'images', 'logos', `${slug}.${ext}`))) return relative;
+  }
+  return null;
+}
+
 // ---------- GENRE / YEAR LISTS ----------
 const allGenres = [...new Set(games.map((g) => g.genre))].sort();
 const MONTHS = { Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11 };
@@ -606,7 +618,8 @@ function gamesJsON() {
       genre: g.genre,
       tags: g.tags,
       color: scoreColor(g.score),
-      cover: hasThumb(g.slug) ? `images/thumbs/${g.slug}.jpg` : null
+      cover: hasThumb(g.slug) ? `images/thumbs/${g.slug}.jpg` : null,
+      logo: findLogo(g.slug)
     })),
     null,
     0
@@ -623,9 +636,21 @@ function gamePageHTML(g, prev, next) {
   const scoreText = g.score.toFixed(1);
   const label = scoreLabel(g.score);
   const thumb = hasThumb(g.slug);
-  const cover = thumb
-    ? `      <img class="detail-hero__media" src="../images/thumbs/${g.slug}.jpg" alt="" width="640" height="360">\n`
-    : '';
+  const logo = findLogo(g.slug);
+  const initials = g.name
+    .replace(/[^A-Za-zÀ-ÿ0-9 ]/g, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join('')
+    .toUpperCase();
+
+  const heroArt = logo
+    ? `${thumb ? `        <img class="detail-hero__bg" src="../images/thumbs/${g.slug}.jpg" alt="" width="640" height="800">\n` : ''}        <img class="detail-hero__logo" src="../${logo}" alt="" width="400" height="400">\n`
+    : thumb
+      ? `        <img class="detail-hero__media" src="../images/thumbs/${g.slug}.jpg" alt="" width="640" height="800">\n`
+      : `        <span class="detail-hero__initials" aria-hidden="true">${initials}</span>\n`;
   const description = excerpt(g.summary);
 
   const prevBtn = prev
@@ -717,8 +742,10 @@ ${screenshots
 
   <main class="container" id="main">
     <article class="game-detail">
-      <div class="detail-hero${thumb ? '' : ' detail-hero--fallback'}">
-${cover}        <div class="detail-hero__overlay">
+      <div class="detail-hero">
+        <div class="detail-hero__art${thumb || logo ? '' : ' detail-hero__art--fallback'}">
+${heroArt}        </div>
+        <div class="detail-hero__info">
           <div class="detail-hero__kicker">
             <span>${escapeHtml(g.genre)}</span>
             <span aria-hidden="true">·</span>
