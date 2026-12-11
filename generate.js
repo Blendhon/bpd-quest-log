@@ -562,6 +562,9 @@ games.forEach((g) => {
 });
 
 const SITE_URL = 'https://blendhon.github.io/bpd-quest-log';
+// Caminho base no GitHub Pages (ex.: /bpd-quest-log). Usado pela página 404,
+// que é servida em qualquer URL e por isso não pode usar caminhos relativos.
+const SITE_PATH = new URL(SITE_URL).pathname.replace(/\/$/, '');
 const SITE_TITLE = 'BPD | Quest Log';
 const SITE_DESCRIPTION =
   'Game reviews by Blendhon_PD — scores, playtime, screenshots and honest takes on every game completed.';
@@ -1148,6 +1151,15 @@ const notFoundHTML = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // A página 404 é servida em qualquer URL; este <base> garante que CSS e
+    // imagens funcionem no GitHub Pages e também abrindo o arquivo localmente.
+    (function () {
+      var base = document.createElement('base');
+      base.href = location.protocol === 'file:' ? './' : '${SITE_PATH}/';
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>Page not found — ${SITE_TITLE}</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b14">

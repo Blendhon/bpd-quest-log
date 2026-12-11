@@ -3,6 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    // A página 404 é servida em qualquer URL; este <base> garante que CSS e
+    // imagens funcionem no GitHub Pages e também abrindo o arquivo localmente.
+    (function () {
+      var base = document.createElement('base');
+      base.href = location.protocol === 'file:' ? './' : '/bpd-quest-log/';
+      document.head.appendChild(base);
+    })();
+  </script>
   <title>Page not found — BPD | Quest Log</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0b14">
