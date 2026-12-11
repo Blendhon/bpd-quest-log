@@ -463,6 +463,17 @@ const games = [
     summary: `Mario Kart 8 borders on perfection! Over a decade later, it still feels completely fresh, gorgeous, and endlessly fun, backed by an incredible soundtrack. It's a shame the DLC doesn't strictly match the base game's level of quality. While the brand-new tracks are great, the ones ported directly from Mario Kart Tour weren't properly adapted for Deluxe. The issue isn't reusing tracks, but the jarring drop in graphical quality; they lacked the extra care needed to overhaul the textures and art direction to match the main game's standard.\n\nOverall, the genuinely new courses and dynamic lap-changing routes make the DLC worth it, though it still leaves a slight "could have been better" aftertaste.`,
     resumo: `Mario Kart 8 é um jogo que beira a perfeição! Mais de uma década depois e ainda continua atual, lindo e extremamente divertido, acompanhado por uma trilha sonora excelente. É uma pena que a DLC não siga à risca o mesmo nível de qualidade do jogo base. As pistas inéditas são muito boas, mas as que foram exportadas diretamente do Mario Kart Tour não foram bem inseridas no Deluxe. O problema não é reaproveitar pistas, mas sim a qualidade gráfica muito destoante; faltou capricho para refazer as fases e igualar o nível de texturas e direção de arte do resto do jogo.\n\nNo geral, as pistas realmente novas e a mudança de percurso entre as voltas compensam a DLC, mas não deixa de ficar aquele gostinho de "poderia ser melhor".`,
     tags: ["MarioKart8Deluxe", "MarioKart", "Nintendo", "RacingGames", "BPDPlays"]
+  },
+  {
+    name: "Resident Evil 0",
+    slug: "resident-evil-0",
+    score: 6.9,
+    playtime: "11.9 hours",
+    date: "Dec 11, 2026",
+    genre: "Survival Horror",
+    summary: `I expected a bit more from this game, especially since it came out after Code: Veronica, and I didn't find it all that addictive. At its core, the campaign is actually quite short — what artificially stretches the playtime is the severely limited inventory, forcing constant backtracking on a first playthrough.\nIt's not a bad game by any means: it provides important lore connecting to the first title, the extra control options are a huge help, and even the dual-character mechanic has its value. Still, it never quite felt like an essential entry in the franchise.`,
+    resumo: `Eu esperava um pouco mais do jogo, principalmente por ter sido lançado após o Code: Veronica, e não achei ele tão viciante. Na essência, a campanha é bem curta (o que aumenta artificialmente o tempo de jogo é o inventário bem limitado, que força vários backtracks quando se joga pela primeira vez).\nNão é um jogo ruim: ele traz informações importantes para conectar a história do primeiro título, as opções extras de controle são uma mão na roda e até a mecânica de controlar dois personagens tem o seu valor. Ainda assim, não senti nele o peso de um título essencial.`,
+    tags: ["ResidentEvil0", "ResidentEvil", "Capcom", "SurvivalHorror", "BPDPlays"]
   }
 ];
 
