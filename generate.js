@@ -476,6 +476,17 @@ const games = [
     tags: ["ResidentEvil0", "ResidentEvil", "Capcom", "SurvivalHorror", "BPDPlays"]
   },
   {
+    name: "The Simpsons: Hit & Run",
+    slug: "the-simpsons-hit-and-run",
+    score: 8.2,
+    playtime: "7.6 hours",
+    date: "Dec 15, 2026",
+    genre: "Action / Open World",
+    summary: `Perception of time is funny: I never finished this game back in the day because it felt too hard to get past certain missions. Nowadays, I still feel like I'm back in those days...\n\nJust kidding — the game isn't actually that hard. Some missions just demand prior knowledge of shortcuts or a bit of good RNG to beat on the first try, mainly because almost every objective has a razor-thin time limit, though it's totally doable (even if still above average difficulty for a kids' game).\n\nAs for the game itself, it’s pure The Simpsons: the plot feels straight out of a "Treehouse of Horror" episode, packed with great jokes and a soundtrack that nails the show's vibe. Surprisingly, it’s a genuinely solid, consistent title — not just a cheap cash-in on the cartoon's name, showing real production value. Naturally, it feels dated in a few spots, especially the PC port, so we'll see if the upcoming remaster manages to revitalize the franchise.`,
+    resumo: `A percepção de tempo é engraçada: não terminei esse jogo na época por ser muito difícil e não conseguir progredir nas missões. Hoje em dia ainda me sinto na época...\n\nMentira, o jogo não é tão difícil assim. Algumas missões apenas requerem conhecimento prévio de atalhos ou um bom RNG para conseguir passar na primeira tentativa, principalmente porque quase todas têm um tempo limite apertadíssimo, mas é totalmente passável (apesar de ainda achar acima da média para um jogo infantil).\n\nSobre o jogo em si, é pura essência dos Simpsons: a história parece saída direto de um episódio de "A Casa da Árvore dos Horrores", cheia de piadas e com uma trilha sonora que remete perfeitamente à série. Surpreendentemente, é um título bom e consistente — não foi feito apenas para lucrar com o nome do desenho, entregando uma produção de qualidade. Ficou datado em alguns pontos, é claro, principalmente na versão de PC, mas com o remaster anunciado para o próximo ano, veremos se irão revitalizar a franquia.`,
+    tags: ["TheSimpsonsHitAndRun", "TheSimpsons", "RetroGaming", "PCGaming", "BPDPlays"]
+  },
+  {
     name: "Heavy Rain",
     slug: "heavy-rain",
     score: 8.3,
