@@ -302,7 +302,7 @@ const games = [
   {
     name: "Pragmata",
     slug: "pragmata",
-    score: 8.3,
+    score: 8.4,
     playtime: "14.9 hours",
     date: "May 29, 2026",
     genre: "Action / Adventure",
@@ -474,6 +474,17 @@ const games = [
     summary: `I expected a bit more from this game, especially since it came out after Code: Veronica, and I didn't find it all that addictive. At its core, the campaign is actually quite short — what artificially stretches the playtime is the severely limited inventory, forcing constant backtracking on a first playthrough.\nIt's not a bad game by any means: it provides important lore connecting to the first title, the extra control options are a huge help, and even the dual-character mechanic has its value. Still, it never quite felt like an essential entry in the franchise.`,
     resumo: `Eu esperava um pouco mais do jogo, principalmente por ter sido lançado após o Code: Veronica, e não achei ele tão viciante. Na essência, a campanha é bem curta (o que aumenta artificialmente o tempo de jogo é o inventário bem limitado, que força vários backtracks quando se joga pela primeira vez).\nNão é um jogo ruim: ele traz informações importantes para conectar a história do primeiro título, as opções extras de controle são uma mão na roda e até a mecânica de controlar dois personagens tem o seu valor. Ainda assim, não senti nele o peso de um título essencial.`,
     tags: ["ResidentEvil0", "ResidentEvil", "Capcom", "SurvivalHorror", "BPDPlays"]
+  },
+  {
+    name: "Heavy Rain",
+    slug: "heavy-rain",
+    score: 8.3,
+    playtime: "8.5 hours",
+    date: "Dec 17, 2026",
+    genre: "Adventure / Choices",
+    summary: `There isn't much to say — it's a choice-driven game, so whether the ending is good or bad depends entirely on the player's decisions. Without spoiling anything, the game features a great variety of endings and a plot twist that genuinely fools you. The only downsides come down to the PC port: the controls aren't great and there are occasional stutters during level loads. Still, for 99 cents? Totally fine and easy to overlook.`,
+    resumo: `Não tem muito o que dizer: é um jogo de escolhas, então se o final vai ser bom ou ruim depende totalmente das decisões do jogador. Sem spoilers, o jogo possui uma boa variação de finais e um plot twist que engana bem. Os pontos negativos ficam apenas por conta do port de PC, que não tem controles muito bons e apresenta uns stutters pontuais nos carregamentos das fases. Mas por R$ 4,50? Tá ótimo, dá para ignorar tranquilamente.`,
+    tags: ["HeavyRain", "QuanticDream", "InteractiveDrama", "PCGaming", "BPDPlays"]
   }
 ];
 
